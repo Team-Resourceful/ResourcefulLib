@@ -8,10 +8,10 @@ import net.minecraft.server.WorldStem;
 import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.server.dedicated.DedicatedServerSettings;
 import net.minecraft.server.jsonrpc.ManagementServer;
-import net.minecraft.server.level.progress.LevelLoadListener;
 import net.minecraft.server.level.progress.LoggingLevelLoadListener;
 import net.minecraft.server.notifications.NotificationManager;
 import net.minecraft.server.packs.repository.PackRepository;
+import net.minecraft.util.TimeUtil;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.storage.LevelStorageSource;
 import org.jspecify.annotations.Nullable;
@@ -26,8 +26,32 @@ import java.util.Optional;
 @Mixin(DedicatedServer.class)
 public abstract class DedicatedServerMixin extends MinecraftServer {
 
-    public DedicatedServerMixin(Thread serverThread, LevelStorageSource.LevelStorageAccess levelStorageSource, PackRepository packRepository, WorldStem worldStem, final Optional<GameRules> gameRules, DedicatedServerSettings settings, DataFixer fixerUpper, Services services, @Nullable ManagementServer jsonRpcServer, NotificationManager notificationManager) {
-        super(serverThread, levelStorageSource, packRepository, worldStem, gameRules, Proxy.NO_PROXY, fixerUpper, services, LoggingLevelLoadListener.forDedicatedServer(), true, notificationManager);
+    public DedicatedServerMixin(
+            Thread serverThread,
+            LevelStorageSource.LevelStorageAccess levelStorageSource,
+            PackRepository packRepository,
+            WorldStem worldStem,
+            final Optional<GameRules> gameRules,
+            DedicatedServerSettings settings,
+            DataFixer fixerUpper,
+            Services services,
+            @Nullable ManagementServer jsonRpcServer,
+            NotificationManager notificationManager
+    ) {
+        super(
+                serverThread,
+                levelStorageSource,
+                packRepository,
+                worldStem,
+                gameRules,
+                Proxy.NO_PROXY,
+                fixerUpper,
+                services,
+                LoggingLevelLoadListener.forDedicatedServer(),
+                true,
+                notificationManager,
+                (long) settings.getProperties().keyRotationPeriodSeconds * TimeUtil.MILLISECONDS_PER_SECOND)
+        ;
     }
 
     @Inject(method = "initServer",

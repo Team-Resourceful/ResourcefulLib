@@ -38,7 +38,7 @@ public class LevelRendererMixin {
                             state.pos(),
                             highlight,
                             submitNodeCollector,
-                            RenderTypes.secondaryBlockOutline(),
+                            RenderTypes.lines(), // TODO: confirm, this is what mc did in LevelRender
                             CommonColors.BLACK,
                             7f
                     );

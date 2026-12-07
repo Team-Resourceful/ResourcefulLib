@@ -32,7 +32,8 @@ public class PriorityScreen extends Screen {
     protected <T extends GuiEventListener & Renderable> T addRenderableWidget(int priority, T listener) {
         this.sortedChildren.computeIfAbsent(priority, (key) -> Lists.newArrayList()).add(listener);
         cacheChildren();
-        addRenderableOnly(listener);
+        // TODO: IDFK
+        //addRenderableOnly(listener);
         return listener;
     }
 
