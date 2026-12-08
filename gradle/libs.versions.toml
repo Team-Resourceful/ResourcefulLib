@@ -4,7 +4,7 @@
 minecraft = "26.4-rc-2"
 neoform = "26.4-rc-2-1"
 fabric-api = "0.169.1+26.4"
-neoforge = "26.4.0.0-beta"
+neoforge = "26.4.0-alpha.0+rc-2.20261208.015011"
 
 # Libraries
 yabn = "1.0.3"
