@@ -68,7 +68,7 @@ public class LevelRendererMixin {
                         highlight,
                         submitNodeCollector,
                         blockOutlineRenderType,
-                        state.highContrast() ? -11010079 : ARGB.black(102),
+                        state.highContrast() ? CommonColors.HIGH_CONTRAST_DIAMOND : ARGB.black(102),
                         Minecraft.getInstance().gameRenderer.gameRenderState().windowRenderState.appropriateLineWidth
                 );
                 ci.cancel();
