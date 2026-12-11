@@ -64,7 +64,7 @@ public class LevelExtractorMixin {
             CallbackInfo ci,
             @Local LocalPlayer player
     ) {
-        if (player instanceof EntityFluidEyesHook hook && hook.rlib$getEyesFluid() != null && hook.rlib$getEyesFluid().getType() instanceof ResourcefulFlowingFluid fluid) {
+        if (player instanceof EntityFluidEyesHook hook && hook.rlib$getEyesFluid() != null && hook.rlib$getEyesFluid().getType() instanceof  fluid) {
             Identifier id = fluid.getData().id();
             state.setData(ResourcefulLibFabricClient.FLUID_DATA_KEY, ResourcefulClientFluidRegistry.get(id));
         }

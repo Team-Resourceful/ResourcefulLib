@@ -10,8 +10,6 @@ public interface FluidProperties {
 
     boolean canPushEntity();
 
-    boolean canSwim();
-
     boolean canDrown();
 
     float fallDistanceModifier();
@@ -22,8 +20,6 @@ public interface FluidProperties {
 
     boolean supportsBoating();
 
-    boolean isWaterLike();
-
     PathType pathType();
 
     PathType adjacentPathType();
@@ -32,11 +28,7 @@ public interface FluidProperties {
 
     int lightLevel();
 
-    int density();
-
-    int temperature();
-
-    int viscosity();
+    int drag();
 
     Rarity rarity();
 
@@ -60,7 +52,6 @@ public interface FluidProperties {
 
         private double motionScale = 0.014;
         private boolean canPushEntity = true;
-        private boolean canSwim = false;
         private boolean canDrown = true;
         private float fallDistanceModifier = 0.5f;
         private boolean canExtinguish = false;
@@ -73,7 +64,7 @@ public interface FluidProperties {
         private int lightLevel = 0;
         private int density = 1000;
         private int temperature = 300;
-        private int viscosity = 1000;
+        private int drag = 0;
         private Rarity rarity = Rarity.COMMON;
         private final FluidSounds sounds = new FluidSounds();
         private int tickRate = 5;
@@ -93,11 +84,6 @@ public interface FluidProperties {
 
         public Builder canPushEntity(boolean canPushEntity) {
             this.canPushEntity = canPushEntity;
-            return this;
-        }
-
-        public Builder canSwim(boolean canSwim) {
-            this.canSwim = canSwim;
             return this;
         }
 
@@ -161,8 +147,8 @@ public interface FluidProperties {
             return this;
         }
 
-        public Builder viscosity(int viscosity) {
-            this.viscosity = viscosity;
+        public Builder drag(int drag) {
+            this.drag = drag;
             return this;
         }
 
@@ -203,10 +189,9 @@ public interface FluidProperties {
 
         public FluidProperties build() {
             return new ImmutableFluidProperties(
-                    motionScale, canPushEntity, canSwim, canDrown, fallDistanceModifier,
+                    motionScale, canPushEntity, canDrown, fallDistanceModifier,
                     canExtinguish, canConvertToSource, supportsBoating, isWaterLike,
-                    pathType, adjacentPathType, canHydrate, lightLevel, density,
-                    temperature, viscosity, rarity, sounds, tickRate, slopeFindDistance,
+                    pathType, adjacentPathType, canHydrate, lightLevel, drag, rarity, sounds, tickRate, slopeFindDistance,
                     dropOff, explosionResistance, canPlace
             );
         }

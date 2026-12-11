@@ -1,23 +1,21 @@
 package com.teamresourceful.resourcefullib.client.fluid.neoforge;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.teamresourceful.resourcefullib.client.fluid.data.ClientFluidProperties;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.client.renderer.fog.environment.FogEnvironment;
 import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.core.BlockPos;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidExtensions;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector4f;
 import org.jspecify.annotations.NonNull;
 
-public record ResourcefulClientFluidType(ClientFluidProperties properties) implements IClientFluidTypeExtensions {
+public record ResourcefulClientFluidType(ClientFluidProperties properties) implements IClientFluidExtensions {
 
     @Override
     public void extractOverlay(

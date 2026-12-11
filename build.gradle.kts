@@ -8,6 +8,8 @@ plugins {
     id("maven-publish")
     alias(libs.plugins.resourceful.gradle)
     alias(libs.plugins.resourceful.minecraft) apply false
+
+    id("fabric-loom") version "1.19-SNAPSHOT" apply false
 }
 
 subprojects {
@@ -16,6 +18,22 @@ subprojects {
     version = rootProject.libs.versions.mod.version.get()
 
     val platform = getPlatform()
+
+    if (platform == Platform.FABRIC) {
+        apply(plugin = "net.fabricmc.fabric-loom")
+    }
+
+    repositories {
+        maven {
+            name = "Maven for PR #3748" // https://github.com/neoforged/NeoForge/pull/3748
+            url = uri("https://prmaven.neoforged.net/NeoForge/pr3748")
+            content {
+                includeModule("net.neoforged", "neoforge")
+                includeModule("net.neoforged", "testframework")
+            }
+        }
+        mavenLocal()
+    }
 
     when (platform) {
         Platform.COMMON -> apply(plugin = "com.teamresourceful.plugins.minecraft-platform-common")

@@ -1,7 +1,6 @@
 package com.teamresourceful.resourcefullib.mixins.fabric;
 
 import com.teamresourceful.resourcefullib.client.fluid.registry.ResourcefulClientFluidRegistry;
-import com.teamresourceful.resourcefullib.common.fluid.ResourcefulFlowingFluid;
 import com.teamresourceful.resourcefullib.common.fluid.data.FluidData;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;

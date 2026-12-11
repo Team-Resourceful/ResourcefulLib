@@ -7,6 +7,8 @@ import org.lwjgl.opengl.GL11;
 import oshi.hardware.GlobalMemory;
 import oshi.hardware.GraphicsCard;
 import oshi.hardware.PhysicalMemory;
+import oshi.spi.SystemInfoFactory;
+import oshi.spi.SystemInfoProvider;
 import oshi.util.FormatUtil;
 
 import java.util.List;
@@ -14,12 +16,12 @@ import java.util.Locale;
 import java.util.function.Consumer;
 import java.util.regex.Pattern;
 
-public record OperatingSystem(oshi.SystemInfo info) implements Consumer<SystemInfoBuilder> {
+public record OperatingSystem(SystemInfoProvider info) implements Consumer<SystemInfoBuilder> {
 
     private static final Pattern INFO_PATTERN = Pattern.compile("(.*)=(.*)");
 
     public static void register() {
-        SystemInfo.addBuilder("System", new OperatingSystem(new oshi.SystemInfo()));
+        SystemInfo.addBuilder("System", new OperatingSystem(SystemInfoFactory.create()));
     }
 
     private void appendGPU(SystemInfoBuilder builder, List<GraphicsCard> gpus) {
