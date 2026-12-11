@@ -11,6 +11,9 @@ class ResourcefulRegistriesServiceNeoForgeImpl implements ResourcefulRegistriesS
 
     @Override
     public <D, T extends ResourcefulRegistry<D>> T make(ResourcefulRegistryType<D, T> type, String id) {
+        if (type == ResourcefulRegistryType.FLUID) {
+            return (T) new NeoForgeResourcefulFluidRegistry(id);
+        }
         throw new IllegalArgumentException("Unknown registry type: " + type);
     }
 }

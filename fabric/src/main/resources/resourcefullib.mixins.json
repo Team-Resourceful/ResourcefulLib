@@ -7,12 +7,15 @@
     "defaultRequire": 1
   },
   "client": [
+    "FogRendererMixin",
     "LevelExtractorMixin",
-    "LevelRendererMixin"
+    "LevelRendererMixin",
+    "ScreenEffectRendererMixin"
   ],
   "mixins": [
     "BlockOutlineRenderStateMixin",
     "DedicatedServerMixin",
+    "EntityMixin",
     "MinecraftServerMixin"
   ]
 }

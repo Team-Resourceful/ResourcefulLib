@@ -4,7 +4,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.material.FlowingFluid;
-import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.function.Supplier;
@@ -17,6 +16,8 @@ public interface FluidData {
 
     Supplier<? extends FlowingFluid> still();
 
+    Supplier<? extends FlowingFluid> flowing();
+
     Supplier<? extends Item> bucket();
 
     Supplier<? extends LiquidBlock> block();
@@ -28,6 +29,10 @@ public interface FluidData {
     /** @hidden This method is an internal API. */
     @ApiStatus.Internal
     void setStill(Supplier<? extends FlowingFluid> still);
+
+    /** @hidden This method is an internal API. */
+    @ApiStatus.Internal
+    void setFlowing(Supplier<? extends FlowingFluid> flowing);
 
     /** @hidden This method is an internal API. */
     @ApiStatus.Internal

@@ -1,7 +1,13 @@
 package com.teamresourceful.resourcefullib.common.registry;
 
-// TODO: this is unused now
+import com.teamresourceful.resourcefullib.common.fluid.data.FluidData;
+import com.teamresourceful.resourcefullib.common.fluid.registry.ResourcefulFluidRegistry;
+
 public final class ResourcefulRegistryType<D, T extends ResourcefulRegistry<D>> {
+
+    public static final ResourcefulRegistryType<FluidData, ResourcefulFluidRegistry> FLUID = new ResourcefulRegistryType<>(
+            ResourcefulFluidRegistry.class
+    );
 
     private final Class<T> type;
 

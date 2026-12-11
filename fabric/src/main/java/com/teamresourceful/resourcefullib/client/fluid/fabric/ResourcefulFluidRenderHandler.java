@@ -20,8 +20,9 @@ public record ResourcefulFluidRenderHandler(ClientFluidProperties properties) im
 
     public static void register(Identifier id, FluidData data) {
         var still = data.still().get();
+        var flowing = data.flowing().get();
 
-        if (still == null) return;
+        if (still == null && flowing == null) return;
 
         var properties = Objects.requireNonNull(
                 ResourcefulClientFluidRegistry.get(id),
@@ -32,6 +33,7 @@ public record ResourcefulFluidRenderHandler(ClientFluidProperties properties) im
         var model = new FluidModel.Unbaked(properties.still(), properties.flowing(), properties.overlay(), tint);
 
         FluidRenderingRegistry.register(still, model, handler);
+        FluidRenderingRegistry.register(flowing, model, handler);
     }
 
     @Override
