@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefullib.common.menu;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
@@ -10,6 +11,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;
 
@@ -26,12 +28,7 @@ class MenuContentHelperServiceNeoForgeImpl implements MenuContentHelperService {
 
     @Override
     public <C extends MenuContent<C>> void open(ServerPlayer player, ContentMenuProvider<C> provider) {
-        player.openMenu(new Provider<>(provider), buf -> {
-            C content = provider.createContent(player);
-            if (content != null) {
-                content.serializer().to(buf, content);
-            }
-        });
+        player.openMenu(new Provider<>(provider));
     }
 
     private record Provider<C extends MenuContent<C>>(ContentMenuProvider<C> provider) implements MenuProvider {
@@ -49,6 +46,14 @@ class MenuContentHelperServiceNeoForgeImpl implements MenuContentHelperService {
         @Override
         public boolean shouldTriggerClientSideContainerClosingOnOpen() {
             return provider.resetMouseOnOpen();
+        }
+
+        @Override
+        public void writeClientSideData(@NonNull ServerPlayer player, @NonNull AbstractContainerMenu menu, @NonNull RegistryFriendlyByteBuf buffer) {
+            C content = provider.createContent(player);
+            if (content != null) {
+                content.serializer().to(buffer, content);
+            }
         }
     }
 }

@@ -4,8 +4,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.ApiStatus;
 
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 /**
@@ -14,34 +16,23 @@ import java.util.function.Supplier;
 @ApiStatus.Internal
 public class InternalFluidData implements FluidData {
 
-    private Supplier<? extends FlowingFluid> still;
-    private Supplier<? extends FlowingFluid> flowing;
+    private final Identifier id;
+    private final FluidProperties properties;
+    private final Function<FluidData, Fluid.Properties> factory;
+
+    private Supplier<? extends FlowingFluid> fluid;
     private Supplier<? extends Item> bucket;
     private Supplier<? extends LiquidBlock> block;
 
-    private final Identifier id;
-    private final FluidProperties properties;
-    private final Supplier<?> data;
-
-    public InternalFluidData(Identifier id, FluidProperties properties, Supplier<?> data) {
+    public InternalFluidData(Identifier id, FluidProperties properties, Function<FluidData, Fluid.Properties> factory) {
         this.id = id;
         this.properties = properties;
-        this.data = data;
-    }
-
-    public InternalFluidData(Identifier id, FluidProperties properties) {
-        this(id, properties, () -> null);
+        this.factory = factory;
     }
 
     @Override
     public Identifier id() {
         return this.id;
-    }
-
-    @SuppressWarnings("unchecked")
-    @Override
-    public <T> T data() {
-        return (T) this.data.get();
     }
 
     @Override
@@ -50,13 +41,8 @@ public class InternalFluidData implements FluidData {
     }
 
     @Override
-    public Supplier<? extends FlowingFluid> still() {
-        return this.still;
-    }
-
-    @Override
-    public Supplier<? extends FlowingFluid> flowing() {
-        return this.flowing;
+    public Supplier<? extends FlowingFluid> fluid() {
+        return this.fluid;
     }
 
     @Override
@@ -70,13 +56,8 @@ public class InternalFluidData implements FluidData {
     }
 
     @Override
-    public void setStill(Supplier<? extends FlowingFluid> still) {
-        this.still = still;
-    }
-
-    @Override
-    public void setFlowing(Supplier<? extends FlowingFluid> flowing) {
-        this.flowing = flowing;
+    public void setFluid(Supplier<? extends FlowingFluid> fluid) {
+        this.fluid = fluid;
     }
 
     @Override
@@ -87,5 +68,10 @@ public class InternalFluidData implements FluidData {
     @Override
     public void setBlock(Supplier<? extends LiquidBlock> block) {
         this.block = block;
+    }
+
+    @Override
+    public Fluid.Properties toVanillaProperties() {
+        return this.factory.apply(this);
     }
 }

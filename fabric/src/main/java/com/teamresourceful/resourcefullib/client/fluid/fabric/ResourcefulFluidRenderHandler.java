@@ -19,10 +19,9 @@ import java.util.Objects;
 public record ResourcefulFluidRenderHandler(ClientFluidProperties properties) implements FluidRenderHandler {
 
     public static void register(Identifier id, FluidData data) {
-        var still = data.still().get();
-        var flowing = data.flowing().get();
+        var fluid = data.fluid().get();
 
-        if (still == null && flowing == null) return;
+        if (fluid == null) return;
 
         var properties = Objects.requireNonNull(
                 ResourcefulClientFluidRegistry.get(id),
@@ -32,8 +31,7 @@ public record ResourcefulFluidRenderHandler(ClientFluidProperties properties) im
         var tint = new FluidBlockTintSource(properties);
         var model = new FluidModel.Unbaked(properties.still(), properties.flowing(), properties.overlay(), tint);
 
-        FluidRenderingRegistry.register(still, model, handler);
-        FluidRenderingRegistry.register(flowing, model, handler);
+        FluidRenderingRegistry.register(fluid, model, handler);
     }
 
     @Override

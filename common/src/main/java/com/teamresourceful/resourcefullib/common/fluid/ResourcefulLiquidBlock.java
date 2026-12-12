@@ -6,7 +6,7 @@ import net.minecraft.world.level.block.LiquidBlock;
 public class ResourcefulLiquidBlock extends LiquidBlock {
 
     public ResourcefulLiquidBlock(FluidData data, Properties properties) {
-        super(data.flowing().get(), properties);
+        super(data.fluid().get(), properties);
         data.setBlock(() -> this);
     }
 }

@@ -16,19 +16,20 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.gameevent.GameEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 public class ResourcefulBucketItem extends BucketItem {
 
     private final FluidData data;
 
     public ResourcefulBucketItem(FluidData data, Properties properties) {
-        super(data.still().get(), properties);
+        super(data.fluid().get(), properties);
         this.data = data;
         this.data.setBucket(() -> this);
     }
 
     @Override
-    public @NotNull InteractionResult use(Level level, Player player, InteractionHand hand) {
+    public @NotNull InteractionResult use(@NonNull Level level, @NonNull Player player, @NonNull InteractionHand hand) {
         if (this.data.properties().canPlace()) {
             return super.use(level, player, hand);
         }
@@ -36,7 +37,7 @@ public class ResourcefulBucketItem extends BucketItem {
     }
 
     @Override
-    protected void playEmptySound(@Nullable LivingEntity entity, LevelAccessor level, BlockPos pos) {
+    protected void playEmptySound(@Nullable LivingEntity entity, LevelAccessor level, @NonNull BlockPos pos) {
         SoundEvent event = this.data.properties().sounds().getOrDefault(FluidSounds.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY);
         level.playSound(entity, pos, event, SoundSource.BLOCKS, 1.0F, 1.0F);
         level.gameEvent(entity, GameEvent.FLUID_PLACE, pos);

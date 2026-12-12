@@ -38,7 +38,7 @@ public class LevelRendererMixin {
                             state.pos(),
                             highlight,
                             submitNodeCollector,
-                            RenderTypes.secondaryBlockOutline(),
+                            RenderTypes.linesDepthBias(),
                             CommonColors.BLACK,
                             7f
                     );

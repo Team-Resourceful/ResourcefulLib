@@ -1,21 +1,18 @@
 package com.teamresourceful.resourcefullib.neoforge;
 
 import com.teamresourceful.resourcefullib.ResourcefulLib;
-import com.teamresourceful.resourcefullib.client.fluid.neoforge.ResourcefulClientFluidType;
+import com.teamresourceful.resourcefullib.client.fluid.neoforge.ResourcefulClientFluidExtension;
 import com.teamresourceful.resourcefullib.client.fluid.neoforge.ResourcefulFluidRenderer;
 import com.teamresourceful.resourcefullib.client.fluid.neoforge.ResourcefulFluidTintSource;
 import com.teamresourceful.resourcefullib.client.fluid.registry.ResourcefulClientFluidRegistry;
 import com.teamresourceful.resourcefullib.client.highlights.HighlightHandler;
 import com.teamresourceful.resourcefullib.client.sysinfo.SystemInfo;
 import com.teamresourceful.resourcefullib.common.ApiProxy;
-import com.teamresourceful.resourcefullib.common.fluid.neoforge.ResourcefulFluidType;
 import com.teamresourceful.resourcefullib.common.registry.NeoForgeResourcefulFluidRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.commands.Commands;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -29,7 +26,6 @@ import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 @Mod(value = ResourcefulLib.MOD_ID, dist = Dist.CLIENT)
 public class ResourcefulLibNeoForgeClient {
@@ -64,7 +60,7 @@ public class ResourcefulLibNeoForgeClient {
                         pos,
                         state,
                         collector,
-                        RenderTypes.secondaryBlockOutline(),
+                        RenderTypes.linesDepthBias(),
                         CommonColors.BLACK,
                         7f
                 );
@@ -96,17 +92,13 @@ public class ResourcefulLibNeoForgeClient {
     }
 
     public static void onRegisterFluidClient(RegisterClientExtensionsEvent event) {
-        for (var entry : NeoForgeRegistries.FLUID_TYPES.entrySet()) {
-            var id = entry.getKey().identifier();
-            var type = entry.getValue();
-            if (type instanceof ResourcefulFluidType) {
-                var properties = ResourcefulClientFluidRegistry.get(id);
-                if (properties != null) {
-                    event.registerFluidType(
-                            new ResourcefulClientFluidType(properties),
-                            type
-                    );
-                }
+        for (var entry : NeoForgeResourcefulFluidRegistry.entries().entrySet()) {
+            var id = entry.getKey();
+            var data = entry.getValue();
+
+            var properties = ResourcefulClientFluidRegistry.get(id);
+            if (properties != null) {
+                event.registerFluid(new ResourcefulClientFluidExtension(properties), data.fluid().get());
             }
         }
     }
@@ -126,7 +118,7 @@ public class ResourcefulLibNeoForgeClient {
                         new ResourcefulFluidRenderer(properties)
                 );
 
-                event.register(model, data.still().get(), data.flowing().get());
+                event.register(data.fluid().get(), model);
             }
         }
     }

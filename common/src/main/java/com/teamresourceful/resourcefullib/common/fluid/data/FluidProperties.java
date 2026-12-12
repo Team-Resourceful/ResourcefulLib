@@ -1,44 +1,31 @@
 package com.teamresourceful.resourcefullib.common.fluid.data;
 
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.material.FogType;
 
 public interface FluidProperties {
 
-    double motionScale();
+    float explosionResistance();
 
-    boolean canPushEntity();
+    boolean canRandomlyTick();
 
-    boolean canSwim();
+    float drag();
 
-    boolean canDrown();
+    FogType fogType();
+
+    boolean useCameraPositionForFog();
 
     float fallDistanceModifier();
+
+    boolean pathfindable();
+
+    boolean canDrown();
 
     boolean canExtinguish();
 
     boolean canConvertToSource();
 
     boolean supportsBoating();
-
-    boolean isWaterLike();
-
-    PathType pathType();
-
-    PathType adjacentPathType();
-
-    boolean canHydrate();
-
-    int lightLevel();
-
-    int density();
-
-    int temperature();
-
-    int viscosity();
-
-    Rarity rarity();
 
     FluidSounds sounds();
 
@@ -48,7 +35,7 @@ public interface FluidProperties {
 
     int dropOff();
 
-    float explosionResistance();
+    double itemMovementMultiplier();
 
     boolean canPlace();
 
@@ -58,56 +45,64 @@ public interface FluidProperties {
 
     class Builder {
 
-        private double motionScale = 0.014;
-        private boolean canPushEntity = true;
-        private boolean canSwim = false;
-        private boolean canDrown = true;
+        private float explosionResistance = 100.0f;
+        private boolean canRandomlyTick = false;
+        private float drag = 1f;
+        private FogType fogType = FogType.NONE;
+        private boolean useCameraPositionForFog = false;
         private float fallDistanceModifier = 0.5f;
+        private boolean pathfindable = false;
+        private boolean canDrown = true;
         private boolean canExtinguish = false;
         private boolean canConvertToSource = true;
         private boolean supportsBoating = false;
-        private boolean isWaterLike = false;
-        private PathType pathType = PathType.WATER;
-        private PathType adjacentPathType = PathType.WATER_BORDER;
-        private boolean canHydrate = true;
-        private int lightLevel = 0;
-        private int density = 1000;
-        private int temperature = 300;
-        private int viscosity = 1000;
-        private Rarity rarity = Rarity.COMMON;
         private final FluidSounds sounds = new FluidSounds();
         private int tickRate = 5;
         private int slopeFindDistance = 4;
         private int dropOff = 1;
-        private float explosionResistance = 100.0f;
-
+        private double itemMovementMultiplier = 0.99D;
         private boolean canPlace = true;
 
         private Builder() {
         }
 
-        public Builder motionScale(double motionScale) {
-            this.motionScale = motionScale;
+        public Builder explosionResistance(float explosionResistance) {
+            this.explosionResistance = explosionResistance;
             return this;
         }
 
-        public Builder canPushEntity(boolean canPushEntity) {
-            this.canPushEntity = canPushEntity;
+        public Builder canRandomlyTick(boolean canRandomlyTick) {
+            this.canRandomlyTick = canRandomlyTick;
             return this;
         }
 
-        public Builder canSwim(boolean canSwim) {
-            this.canSwim = canSwim;
+        public Builder drag(float drag) {
+            this.drag = drag;
             return this;
         }
 
-        public Builder canDrown(boolean canDrown) {
-            this.canDrown = canDrown;
+        public Builder fogType(FogType fogType) {
+            this.fogType = fogType;
+            return this;
+        }
+
+        public Builder useCameraPositionForFog(boolean useCameraPositionForFog) {
+            this.useCameraPositionForFog = useCameraPositionForFog;
             return this;
         }
 
         public Builder fallDistanceModifier(float fallDistanceModifier) {
             this.fallDistanceModifier = fallDistanceModifier;
+            return this;
+        }
+
+        public Builder pathfindable(boolean pathfindable) {
+            this.pathfindable = pathfindable;
+            return this;
+        }
+
+        public Builder canDrown(boolean canDrown) {
+            this.canDrown = canDrown;
             return this;
         }
 
@@ -123,51 +118,6 @@ public interface FluidProperties {
 
         public Builder supportsBoating(boolean supportsBoating) {
             this.supportsBoating = supportsBoating;
-            return this;
-        }
-
-        public Builder isWaterLike(boolean isWaterLike) {
-            this.isWaterLike = isWaterLike;
-            return this;
-        }
-
-        public Builder pathType(PathType pathType) {
-            this.pathType = pathType;
-            return this;
-        }
-
-        public Builder adjacentPathType(PathType adjacentPathType) {
-            this.adjacentPathType = adjacentPathType;
-            return this;
-        }
-
-        public Builder canHydrate(boolean canHydrate) {
-            this.canHydrate = canHydrate;
-            return this;
-        }
-
-        public Builder lightLevel(int lightLevel) {
-            this.lightLevel = lightLevel;
-            return this;
-        }
-
-        public Builder density(int density) {
-            this.density = density;
-            return this;
-        }
-
-        public Builder temperature(int temperature) {
-            this.temperature = temperature;
-            return this;
-        }
-
-        public Builder viscosity(int viscosity) {
-            this.viscosity = viscosity;
-            return this;
-        }
-
-        public Builder rarity(Rarity rarity) {
-            this.rarity = rarity;
             return this;
         }
 
@@ -191,8 +141,8 @@ public interface FluidProperties {
             return this;
         }
 
-        public Builder explosionResistance(float explosionResistance) {
-            this.explosionResistance = explosionResistance;
+        public Builder itemMovementMultiplier(double itemMovementMultiplier) {
+            this.itemMovementMultiplier = itemMovementMultiplier;
             return this;
         }
 
@@ -203,11 +153,23 @@ public interface FluidProperties {
 
         public FluidProperties build() {
             return new ImmutableFluidProperties(
-                    motionScale, canPushEntity, canSwim, canDrown, fallDistanceModifier,
-                    canExtinguish, canConvertToSource, supportsBoating, isWaterLike,
-                    pathType, adjacentPathType, canHydrate, lightLevel, density,
-                    temperature, viscosity, rarity, sounds, tickRate, slopeFindDistance,
-                    dropOff, explosionResistance, canPlace
+                    this.explosionResistance,
+                    this.canRandomlyTick,
+                    this.drag,
+                    this.fogType,
+                    this.useCameraPositionForFog,
+                    this.fallDistanceModifier,
+                    this.pathfindable,
+                    this.canDrown,
+                    this.canExtinguish,
+                    this.canConvertToSource,
+                    this.supportsBoating,
+                    this.sounds,
+                    this.tickRate,
+                    this.slopeFindDistance,
+                    this.dropOff,
+                    this.itemMovementMultiplier,
+                    this.canPlace
             );
         }
     }

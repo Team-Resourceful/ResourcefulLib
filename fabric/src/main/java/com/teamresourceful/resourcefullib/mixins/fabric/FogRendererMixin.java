@@ -24,6 +24,7 @@ public class FogRendererMixin {
             Camera camera,
             int renderDistance, DeltaTracker deltaTracker, float darkenWorldAmount,
             ClientLevel level,
+            boolean shouldCreateBossFog,
             CallbackInfoReturnable<FogData> cir
     ) {
         FluidState state = level.getFluidState(camera.blockPosition());

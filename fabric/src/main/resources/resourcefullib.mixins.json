@@ -16,6 +16,7 @@
     "BlockOutlineRenderStateMixin",
     "DedicatedServerMixin",
     "EntityMixin",
-    "MinecraftServerMixin"
+    "MinecraftServerMixin",
+    "ResourcefulFlowingFluidMixin"
   ]
 }

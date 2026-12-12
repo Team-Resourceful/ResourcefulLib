@@ -6,7 +6,6 @@ import com.mojang.serialization.Codec;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
-import org.jetbrains.annotations.ApiStatus;
 import org.joml.Vector3f;
 
 import java.util.List;
@@ -44,30 +43,6 @@ public record HighlightLine(Vector3f start, Vector3f end, Vector3f normal) {
                 start.x(), start.y(), start.z(),
                 end.x(), end.y(), end.z(),
                 normal.x(), normal.y(), normal.z(),
-                Minecraft.getInstance().gameRenderer.gameRenderState().windowRenderState.appropriateLineWidth
-        );
-    }
-
-    /**
-     * @deprecated Use the method that takes in a width parameter instead, as the line width can be different based on the render type used.
-     */
-    @Deprecated
-    @ApiStatus.ScheduledForRemoval(inVersion = "26.2")
-    public static void render(
-            PoseStack stack, VertexConsumer consumer,
-            int color,
-            float x, float y, float z,
-            float x1, float y1, float z1,
-            float x2, float y2, float z2,
-            float normalX, float normalY, float normalZ
-    ) {
-        render(
-                stack, consumer,
-                color,
-                x, y, z,
-                x1, y1, z1,
-                x2, y2, z2,
-                normalX, normalY, normalZ,
                 Minecraft.getInstance().gameRenderer.gameRenderState().windowRenderState.appropriateLineWidth
         );
     }
