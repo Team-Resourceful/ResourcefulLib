@@ -23,6 +23,12 @@ subprojects {
         Platform.NEOFORGE -> apply(plugin = "com.teamresourceful.plugins.minecraft-platform-neoforge")
     }
 
+    tasks.withType<Jar>().configureEach {
+        archiveBaseName.set(
+            "${rootProject.name}-${platform.name.lowercase()}-${rootProject.libs.versions.minecraft.get()}"
+        )
+    }
+
     if (platform != Platform.COMMON) {
         tasks.withType<JavaCompile> {
             val serviceArgs = listOf(
