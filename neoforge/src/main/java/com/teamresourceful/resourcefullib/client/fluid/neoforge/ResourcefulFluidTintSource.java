@@ -27,7 +27,7 @@ public record ResourcefulFluidTintSource(ClientFluidProperties properties) imple
 
     @Override
     public <T extends TypedInstance<Fluid> & DataComponentGetter> int colorAsStack(T stack) {
-        return this.properties.tintColor(null, null, ((FluidStack) stack).getFluid().defaultFluidState());
+        return this.properties.tintColor(null, null, stack.typeHolder().value().defaultFluidState());
     }
 
     @Override
